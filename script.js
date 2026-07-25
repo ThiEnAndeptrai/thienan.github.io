@@ -12,14 +12,14 @@ const messages = [
     "Không được đâu 😆",
     "Thử lại xem 😜",
     "Sắp hết đường chạy rồi 🤭",
-    "Chọn đồng ý đi mà 💖"
+    "Lần cuối nha 😳"
 ];
 
 function goToResultPage() {
     window.location.href = "result.html";
 }
 
-function moveNoButton() {
+function moveNoButton(speed = 0.25) {
     const padding = 20;
 
     const maxX = window.innerWidth - noButton.offsetWidth - padding;
@@ -37,49 +37,70 @@ function moveNoButton() {
     noButton.style.left = randomX + "px";
     noButton.style.top = randomY + "px";
     noButton.style.zIndex = "999";
+    noButton.style.transition = `all ${speed}s ease`;
 }
 
-function createHearts(duration) {
-    const heartIcons = ["💖", "💕", "💗", "💓", "💘", "❤️"];
+function resetEffects() {
+    noButton.classList.remove(
+        "shake",
+        "shake-strong",
+        "grow",
+        "rotate"
+    );
+}
 
-    const heartInterval = setInterval(function () {
-        for (let i = 0; i < 4; i++) {
-            const heart = document.createElement("div");
+function applyEffectByClick() {
+    resetEffects();
 
-            heart.innerText =
-                heartIcons[
-                    Math.floor(Math.random() * heartIcons.length)
-                ];
+    if (clickCount === 1) {
+        noButton.style.background = "#ff4d88";
+        noButton.style.color = "white";
+    }
 
-            heart.classList.add("heart");
+    if (clickCount === 2) {
+        noButton.style.background = "#ff1f6d";
+        noButton.style.color = "white";
+        noButton.style.boxShadow =
+            "0 0 18px rgba(255, 31, 109, 0.55)";
+    }
 
-            heart.style.left = Math.random() * 100 + "vw";
+    if (clickCount === 3) {
+        noButton.style.background = "#e60046";
+        noButton.style.color = "white";
+        noButton.style.boxShadow =
+            "0 0 24px rgba(230, 0, 70, 0.65)";
+    }
 
-            heart.style.fontSize =
-                18 + Math.random() * 30 + "px";
+    if (clickCount === 4) {
+        noButton.classList.add("shake");
+    }
 
-            heart.style.animationDuration =
-                3 + Math.random() * 3 + "s";
+    if (clickCount === 5) {
+        noButton.classList.add("grow");
+    }
 
-            document.body.appendChild(heart);
+    if (clickCount === 6) {
+        noButton.classList.add("rotate");
+    }
 
-            setTimeout(function () {
-                heart.remove();
-            }, 6500);
-        }
-    }, 250);
+    if (clickCount === 7) {
+        noButton.classList.add("shake-strong");
+    }
 
-    setTimeout(function () {
-        clearInterval(heartInterval);
-    }, duration);
+    if (clickCount === 8) {
+        noButton.style.background = "#b30038";
+        noButton.style.color = "white";
+        moveNoButton(0.08);
+        return;
+    }
+
+    moveNoButton(0.25);
 }
 
 function showFinalButton() {
     box.innerHTML = `
         <h1>🥰</h1>
-
         <h2>Em hết lựa chọn rồi nha ❤️</h2>
-
         <p>Chỉ còn một đáp án thôi đó 💕</p>
 
         <button id="finalButton" class="final-button">
@@ -90,24 +111,30 @@ function showFinalButton() {
     const finalButton =
         document.getElementById("finalButton");
 
-    finalButton.addEventListener("click", goToResultPage);
+    finalButton.addEventListener(
+        "click",
+        goToResultPage
+    );
 }
 
-/* Vừa vào trang đầu, trái tim bay trong 5 giây */
-window.addEventListener("load", function () {
-    createHearts(5000);
-});
-
 /* Nút Đồng ý chuyển trang ngay */
-yesButton.addEventListener("click", goToResultPage);
+yesButton.addEventListener(
+    "click",
+    goToResultPage
+);
 
 /* Nút Không đồng ý */
 noButton.addEventListener("click", function () {
     clickCount++;
 
+    /* Ẩn nút Đồng ý ngay từ lần đầu */
+    yesButton.style.display = "none";
+
     if (clickCount < 9) {
-        noButton.innerText = messages[clickCount - 1];
-        moveNoButton();
+        noButton.innerText =
+            messages[clickCount - 1];
+
+        applyEffectByClick();
         return;
     }
 
