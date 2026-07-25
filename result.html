@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Dành cho em ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🥰 Cám ơn em vì đã đồng ý  ❤️</h1>
+
+    <h2>I love you 💖</h2>
+
+    <p>
+
+        Love you so múch
+
+        <br><br>
+
+        Iu suốt cuộc đời 
+
+        <br><br>
+
+        Luôn iu bé đến răng long đầu bạc  🌸
+
+    </p>
+
+    <button onclick="window.location='index.html'">
+
+        Quay lại
+
+    </button>
+
+</div>
+<script>
+    function createResultHearts(duration) {
+        const heartIcons = [
+            "💖",
+            "💕",
+            "💗",
+            "💓",
+            "💘",
+            "❤️"
+        ];
+
+        const heartInterval = setInterval(function () {
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement("div");
+
+                heart.innerText =
+                    heartIcons[
+                        Math.floor(
+                            Math.random() * heartIcons.length
+                        )
+                    ];
+
+                heart.classList.add("heart");
+
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+                heart.style.fontSize =
+                    18 + Math.random() * 35 + "px";
+
+                heart.style.animationDuration =
+                    3 + Math.random() * 3 + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(function () {
+                    heart.remove();
+                }, 6500);
+            }
+        }, 220);
+
+        setTimeout(function () {
+            clearInterval(heartInterval);
+        }, duration);
+    }
+
+    window.addEventListener("load", function () {
+        createResultHearts(10000);
+    });
+</script>
+</body>
+
+</html>
